@@ -1,0 +1,31 @@
+class Solution {
+public:
+    vector<int> topKFrequent(vector<int>& nums, int k) {
+      unordered_map<int,int> m;
+      for(int i=0;i<nums.size();i++)
+      {
+          m[nums[i]]++;
+      }
+     vector<vector<int>> bucket(nums.size() + 1);
+
+        for (auto it : m) {
+            bucket[it.second].push_back(it.first);
+        }
+
+      
+        vector<int> ans;
+
+        for (int i = bucket.size() - 1; i >= 1; i--) {
+            for (int x : bucket[i]) {
+                ans.push_back(x);
+
+                if (ans.size() == k) {
+                    return ans;
+                }
+            }
+        }
+
+        return ans;
+
+    }
+};
